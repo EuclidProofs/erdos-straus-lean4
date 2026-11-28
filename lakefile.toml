@@ -1,0 +1,6 @@
+name = "erdos-straus-lean4"
+version = "0.1.0"
+defaultTargets = ["EuclidsMath"]
+
+[[lean_lib]]
+name = "EuclidsMath"
