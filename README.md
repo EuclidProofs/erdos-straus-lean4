@@ -30,7 +30,7 @@ $$
 Clearing denominators over $\mathbb{N}$ yields the exact Diophantine formulation formalized in [`EuclidsMath/ErdosStraus.lean`](EuclidsMath/ErdosStraus.lean):
 
 $$
-\operatorname{ErdosStraus}(n) \iff \exists\, x, y, z \in \mathbb{N},\; (x > 0) \land (y > 0) \land (z > 0) \land \bigl(4xyz = n(yz + xz + xy)\bigr).
+\mathrm{ErdosStraus}(n) \iff \exists\, x, y, z \in \mathbb{N},\; (x > 0) \land (y > 0) \land (z > 0) \land \bigl(4xyz = n(yz + xz + xy)\bigr).
 $$
 
 ```lean
@@ -43,13 +43,13 @@ def ErdosStraus (n : Nat) : Prop :=
 ## 2. Main Theorems
 
 **Lemma 2.1 (Divisibility Closure — `erdos_straus_mul`).**  
-If $\operatorname{ErdosStraus}(d)$ holds and $q > 0$, then $\operatorname{ErdosStraus}(dq)$ holds.
+If $\mathrm{ErdosStraus}(d)$ holds and $q > 0$, then $\mathrm{ErdosStraus}(dq)$ holds.
 
 **Lemma 2.2 (Sound Witness Checker — `erdos_straus_of_check`).**  
-If `checkErdosStraus n x y z = true`, then $\operatorname{ErdosStraus}(n)$ holds.
+If `checkErdosStraus n x y z = true`, then $\mathrm{ErdosStraus}(n)$ holds.
 
 **Proposition 2.3 (Symbolic Parametric Modular Families).**  
-Explicit closed-form algebraic identities prove $\operatorname{ErdosStraus}(n)$ for each of the following infinite congruence families:
+Explicit closed-form algebraic identities prove $\mathrm{ErdosStraus}(n)$ for each of the following infinite congruence families:
 
 | Lean Identifier | Congruence Family | Symbolic Decomposition $4/n = 1/x + 1/y + 1/z$ |
 | :--- | :--- | :--- |
@@ -74,13 +74,13 @@ $$
 n \bmod 840 \notin \{1, 121, 169, 289, 361, 529\},
 $$
 
-then $\operatorname{ErdosStraus}(n)$ holds. Note that the six surviving residues are precisely the squares of primes coprime to $840$: $1^2, 11^2, 13^2, 17^2, 19^2, 23^2 \pmod{840}$.
+then $\mathrm{ErdosStraus}(n)$ holds. Note that the six surviving residues are precisely the squares of primes coprime to $840$: $1^2, 11^2, 13^2, 17^2, 19^2, 23^2 \pmod{840}$.
 
 **Theorem 2.5 (Kernel-Certified Bounded Verification — `erdos_straus_up_to_1000`).**  
-For every natural number $n$ satisfying $2 \le n \le 1000$, $\operatorname{ErdosStraus}(n)$ holds:
+For every natural number $n$ satisfying $2 \le n \le 1000$, $\mathrm{ErdosStraus}(n)$ holds:
 
 $$
-\forall\, n \in \mathbb{N},\quad 2 \le n \le 1000 \implies \operatorname{ErdosStraus}(n).
+\forall\, n \in \mathbb{N},\quad 2 \le n \le 1000 \implies \mathrm{ErdosStraus}(n).
 $$
 
 ---
